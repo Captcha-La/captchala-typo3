@@ -1,0 +1,91 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:layout name="Module" />
+
+<f:section name="Content">
+    <f:asset.css identifier="captchala-backend" href="EXT:captchala/Resources/Public/Css/Backend.css" />
+    <f:flashMessages />
+    <h1><f:translate key="LLL:EXT:captchala/Resources/Private/Language/locallang_be.xlf:module.title" /></h1>
+    <p class="captchala-subtitle">
+        <f:translate key="LLL:EXT:captchala/Resources/Private/Language/locallang_be.xlf:module.subtitle" />
+    </p>
+
+    <f:render partial="StatusBanner" arguments="{configured: configured}" />
+
+    <f:form action="save" controller="Settings">
+        <fieldset>
+            <legend><f:translate key="LLL:EXT:captchala/Resources/Private/Language/locallang_be.xlf:module.section.credentials" /></legend>
+
+            <div class="captchala-field">
+                <label for="captchala-app-key">
+                    <f:translate key="LLL:EXT:captchala/Resources/Private/Language/locallang.xlf:settings.app_key.label" />
+                </label>
+                <f:form.textfield id="captchala-app-key" name="appKey" value="{settings.appKey}" />
+                <span class="captchala-help">
+                    <f:translate key="LLL:EXT:captchala/Resources/Private/Language/locallang.xlf:settings.app_key.help" />
+                </span>
+            </div>
+
+            <div class="captchala-field">
+                <label for="captchala-app-secret">
+                    <f:translate key="LLL:EXT:captchala/Resources/Private/Language/locallang.xlf:settings.app_secret.label" />
+                </label>
+                <f:form.password id="captchala-app-secret" name="appSecret" value="" placeholder="{f:if(condition: settings.appSecret, then: '••••••••')}" />
+                <span class="captchala-help">
+                    <f:translate key="LLL:EXT:captchala/Resources/Private/Language/locallang.xlf:settings.app_secret.help" />
+                </span>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend><f:translate key="LLL:EXT:captchala/Resources/Private/Language/locallang_be.xlf:module.section.widget" /></legend>
+
+            <div class="captchala-field">
+                <label for="captchala-product">
+                    <f:translate key="LLL:EXT:captchala/Resources/Private/Language/locallang.xlf:settings.product.label" />
+                </label>
+                <f:form.select id="captchala-product" name="product" value="{settings.product}" options="{productOptions}" />
+                <span class="captchala-help">
+                    <f:translate key="LLL:EXT:captchala/Resources/Private/Language/locallang.xlf:settings.product.help" />
+                </span>
+            </div>
+
+            <div class="captchala-field">
+                <label for="captchala-lang">
+                    <f:translate key="LLL:EXT:captchala/Resources/Private/Language/locallang.xlf:settings.lang.label" />
+                </label>
+                <f:form.textfield id="captchala-lang" name="lang" value="{settings.lang}" />
+                <span class="captchala-help">
+                    <f:translate key="LLL:EXT:captchala/Resources/Private/Language/locallang.xlf:settings.lang.help" />
+                </span>
+            </div>
+        </fieldset>
+
+        <fieldset>
+            <legend><f:translate key="LLL:EXT:captchala/Resources/Private/Language/locallang_be.xlf:module.section.behavior" /></legend>
+
+            <div class="captchala-field">
+                <label for="captchala-skip-fe-users">
+                    <f:form.checkbox id="captchala-skip-fe-users" name="skipFeUsers" value="1" checked="{settings.skipFeUsers}" />
+                    <f:translate key="LLL:EXT:captchala/Resources/Private/Language/locallang.xlf:settings.skip_logged_in.label" />
+                </label>
+                <span class="captchala-help">
+                    <f:translate key="LLL:EXT:captchala/Resources/Private/Language/locallang.xlf:settings.skip_logged_in.help" />
+                </span>
+            </div>
+        </fieldset>
+
+        <div class="captchala-actions">
+            <f:form.submit value="{f:translate(key:'LLL:EXT:captchala/Resources/Private/Language/locallang_be.xlf:module.button.save')}" />
+        </div>
+    </f:form>
+
+    <f:form action="testConnection" controller="Settings">
+        <div class="captchala-actions">
+            <f:form.submit class="btn btn-secondary" value="{f:translate(key:'LLL:EXT:captchala/Resources/Private/Language/locallang_be.xlf:module.button.test')}" />
+            <a class="btn btn-secondary" href="https://dash.captcha.la" target="_blank" rel="noopener noreferrer">
+                <f:translate key="LLL:EXT:captchala/Resources/Private/Language/locallang_be.xlf:module.button.dashboard" />
+            </a>
+        </div>
+    </f:form>
+</f:section>
+</html>

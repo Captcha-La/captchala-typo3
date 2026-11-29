@@ -1,0 +1,104 @@
+/*!
+ * CaptchaLa TYPO3 backend module — minimal styling.
+ *
+ * Copyright (C) CaptchaLa <supply@captcha.la>
+ * SPDX-License-Identifier: GPL-2.0-or-later
+ */
+
+.captchala-module {
+    max-width: 720px;
+    padding: 1rem;
+}
+
+.captchala-module h1 {
+    font-size: 1.5rem;
+    margin: 0 0 0.5rem;
+    color: #111827;
+}
+
+.captchala-module .captchala-subtitle {
+    color: #4b5563;
+    margin: 0 0 1.5rem;
+}
+
+.captchala-module fieldset {
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    padding: 1rem 1.25rem;
+    margin: 0 0 1.25rem;
+}
+
+.captchala-module legend {
+    font-weight: 600;
+    color: #111827;
+    padding: 0 0.5rem;
+}
+
+.captchala-module .captchala-field {
+    display: block;
+    margin: 0 0 1rem;
+}
+
+.captchala-module .captchala-field label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+    color: #1f2937;
+}
+
+.captchala-module .captchala-field input[type="text"],
+.captchala-module .captchala-field input[type="password"],
+.captchala-module .captchala-field select {
+    width: 100%;
+    padding: 0.5rem 0.625rem;
+    border: 1px solid #d1d5db;
+    border-radius: 4px;
+    font-size: 0.95rem;
+    background: #fff;
+}
+
+.captchala-module .captchala-field .captchala-help {
+    display: block;
+    color: #6b7280;
+    font-size: 0.8rem;
+    margin-top: 0.25rem;
+}
+
+.captchala-module .captchala-actions {
+    display: flex;
+    gap: 0.625rem;
+    margin-top: 0.5rem;
+}
+
+.captchala-module .captchala-actions button,
+.captchala-module .captchala-actions .btn {
+    background: #3B82F6;
+    color: #fff;
+    border: 0;
+    border-radius: 4px;
+    padding: 0.5rem 1rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.captchala-module .captchala-actions .btn-secondary {
+    background: #e5e7eb;
+    color: #111827;
+}
+
+.captchala-module .captchala-status {
+    padding: 0.625rem 0.875rem;
+    border-radius: 4px;
+    margin: 0 0 1rem;
+    font-size: 0.9rem;
+}
+
+.captchala-module .captchala-status-ok {
+    background: #d1fae5;
+    color: #065f46;
+}
+
+.captchala-module .captchala-status-warn {
+    background: #fef3c7;
+    color: #92400e;
+}

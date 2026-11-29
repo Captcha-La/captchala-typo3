@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xliff version="1.0" xmlns:t3="http://typo3.org/schemas/xliff">
+    <file source-language="en" datatype="plaintext" original="messages" date="2026-05-07T00:00:00Z" product-name="captchala">
+        <header/>
+        <body>
+            <trans-unit id="settings.app_key.label">
+                <source>App Key</source>
+            </trans-unit>
+            <trans-unit id="settings.app_key.help">
+                <source>Find this in your CaptchaLa dashboard. Required.</source>
+            </trans-unit>
+            <trans-unit id="settings.app_secret.label">
+                <source>App Secret</source>
+            </trans-unit>
+            <trans-unit id="settings.app_secret.help">
+                <source>Server-side only. Never expose to the browser.</source>
+            </trans-unit>
+            <trans-unit id="settings.product.label">
+                <source>Widget mode</source>
+            </trans-unit>
+            <trans-unit id="settings.product.help">
+                <source>popup, float, embed, or bind. Defaults to bind for action buttons.</source>
+            </trans-unit>
+            <trans-unit id="settings.lang.label">
+                <source>Language</source>
+            </trans-unit>
+            <trans-unit id="settings.lang.help">
+                <source>BCP-47 tag (e.g. ja, pt-BR) or 'auto' to follow the visitor's browser.</source>
+            </trans-unit>
+            <trans-unit id="settings.skip_logged_in.label">
+                <source>Skip CAPTCHA for logged-in fe_users</source>
+            </trans-unit>
+            <trans-unit id="settings.skip_logged_in.help">
+                <source>Recommended on. Already-authenticated frontend users bypass the challenge.</source>
+            </trans-unit>
+            <trans-unit id="settings.test_connection.button">
+                <source>Test connection</source>
+            </trans-unit>
+            <trans-unit id="settings.test_connection.success">
+                <source>Connection OK.</source>
+            </trans-unit>
+            <trans-unit id="settings.test_connection.failure">
+                <source>Connection failed: {reason}</source>
+            </trans-unit>
+
+            <trans-unit id="errors.generic">
+                <source>CAPTCHA verification did not pass. Please try again.</source>
+            </trans-unit>
+            <trans-unit id="errors.token_consumed">
+                <source>CAPTCHA token already used. Please refresh and try again.</source>
+            </trans-unit>
+            <trans-unit id="errors.token_expired">
+                <source>CAPTCHA token expired. Please refresh and try again.</source>
+            </trans-unit>
+            <trans-unit id="errors.service_unavailable">
+                <source>CAPTCHA service is temporarily unavailable. Please try again shortly.</source>
+            </trans-unit>
+            <trans-unit id="errors.rate_limit">
+                <source>Too many CAPTCHA attempts. Please wait a moment.</source>
+            </trans-unit>
+            <trans-unit id="errors.config_missing">
+                <source>CAPTCHA is not configured for this site. Contact the site owner.</source>
+            </trans-unit>
+
+            <trans-unit id="powered_by.label">
+                <source>Protected by CaptchaLa</source>
+            </trans-unit>
+        </body>
+    </file>
+</xliff>

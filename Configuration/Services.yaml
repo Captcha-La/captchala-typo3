@@ -1,0 +1,30 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  Captchala\Typo3\:
+    resource: '../Classes/*'
+    exclude:
+      - '../Classes/Domain/Model/*'
+      - '../Classes/Form/Element/*'
+
+  Captchala\Typo3\Service\ClientFactory:
+    public: true
+
+  Captchala\Typo3\Backend\Module\SettingsController:
+    public: true
+    tags:
+      - name: backend.controller
+
+  Captchala\Typo3\Middleware\CaptchalaMiddleware:
+    public: true
+
+  Captchala\Typo3\Form\Validator\CaptchalaValidator:
+    public: true
+    shared: false
+
+  Captchala\Typo3\Form\Finisher\CaptchalaFinisher:
+    public: true
+    shared: false

@@ -1,0 +1,53 @@
+{
+    "name": "captchala/typo3",
+    "description": "Protect TYPO3 felogin login forms and form_framework forms with CaptchaLa.",
+    "type": "typo3-cms-extension",
+    "license": "GPL-2.0-or-later",
+    "version": "1.0.1",
+    "homepage": "https://captcha.la",
+    "keywords": [
+        "typo3",
+        "captcha",
+        "captchala",
+        "spam",
+        "security",
+        "form_framework",
+        "felogin"
+    ],
+    "support": {
+        "issues": "https://github.com/Captcha-La/captchala-typo3/issues",
+        "source": "https://github.com/Captcha-La/captchala-typo3",
+        "email": "supply@captcha.la"
+    },
+    "authors": [
+        {
+            "name": "CaptchaLa",
+            "email": "supply@captcha.la",
+            "homepage": "https://captcha.la"
+        }
+    ],
+    "require": {
+        "php": ">=8.1",
+        "typo3/cms-core": "^12.4 || ^13.0",
+        "typo3/cms-extbase": "^12.4 || ^13.0",
+        "typo3/cms-fluid": "^12.4 || ^13.0",
+        "typo3/cms-form": "^12.4 || ^13.0",
+        "captchala/captchala-php": "^1.2.8"
+    },
+    "autoload": {
+        "psr-4": {
+            "Captchala\\Typo3\\": "Classes/"
+        }
+    },
+    "extra": {
+        "typo3/cms": {
+            "extension-key": "captchala",
+            "web-dir": "public"
+        },
+        "branch-alias": {
+            "dev-main": "1.x-dev"
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

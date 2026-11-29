@@ -1,0 +1,93 @@
+# =============================================================================
+# CaptchaLa — form_framework configuration overlay
+# =============================================================================
+#
+# Adds a "Captchala" form element type. Editors find "CaptchaLa" in the form
+# editor's element palette ("custom" group) and drop it into a form. The
+# element renders the widget and carries the "Captchala" validator, which
+# checks the pass token on the server when the form is submitted, before
+# any finisher runs.
+#
+# Default action (override per form via properties.captchalaAction):
+#   contact_form
+#
+# The "Captchala" finisher is kept only so forms that list it still load;
+# it does nothing (the element's validator does the check).
+# =============================================================================
+TYPO3:
+  CMS:
+    Form:
+      prototypes:
+        standard:
+          formElementsDefinition:
+            Form:
+              renderingOptions:
+                partialRootPaths:
+                  1738900000: 'EXT:captchala/Resources/Private/Frontend/Partials/'
+            Captchala:
+              implementationClassName: Captchala\Typo3\Form\Element\CaptchalaFormElement
+              renderingOptions:
+                templateName: Captchala
+              properties:
+                captchalaAction: contact_form
+                containerClassAttribute: input
+                elementClassAttribute: ''
+                elementErrorClassAttribute: error
+              variants:
+                -
+                  identifier: hide-1
+                  renderingOptions:
+                    enabled: false
+                  condition: 'stepType == "SummaryPage" || finisherIdentifier in ["EmailToSender", "EmailToReceiver"]'
+              formEditor:
+                editors:
+                  100:
+                    identifier: header
+                    templateName: Inspector-FormElementHeaderEditor
+                  200:
+                    identifier: label
+                    templateName: Inspector-TextEditor
+                    label: 'CaptchaLa label (optional)'
+                    propertyPath: label
+                  300:
+                    identifier: captchalaAction
+                    templateName: Inspector-SingleSelectEditor
+                    label: 'Action scene'
+                    propertyPath: properties.captchalaAction
+                    selectOptions:
+                      10:
+                        value: contact_form
+                        label: 'Contact form'
+                      20:
+                        value: generic_form
+                        label: 'Generic form'
+                      30:
+                        value: login
+                        label: 'Login'
+                      40:
+                        value: register
+                        label: 'Register'
+                      50:
+                        value: lost_password
+                        label: 'Lost password'
+                      60:
+                        value: comment
+                        label: 'Comment'
+                  9999:
+                    identifier: removeButton
+                    templateName: Inspector-RemoveElementEditor
+                predefinedDefaults:
+                  properties:
+                    captchalaAction: contact_form
+                group: custom
+                groupSorting: 100
+                iconIdentifier: form-text
+                label: 'CaptchaLa'
+
+          validatorsDefinition:
+            Captchala:
+              implementationClassName: Captchala\Typo3\Form\Validator\CaptchalaValidator
+
+          finishersDefinition:
+            Captchala:
+              implementationClassName: Captchala\Typo3\Form\Finisher\CaptchalaFinisher

@@ -1,0 +1,14 @@
+<html xmlns:f="http://typo3.org/ns/TYPO3/CMS/Fluid/ViewHelpers" data-namespace-typo3-fluid="true">
+<f:if condition="{configured}">
+    <f:then>
+        <div class="captchala-status captchala-status-ok">
+            <f:translate key="LLL:EXT:captchala/Resources/Private/Language/locallang_be.xlf:module.status.configured" />
+        </div>
+    </f:then>
+    <f:else>
+        <div class="captchala-status captchala-status-warn">
+            <f:translate key="LLL:EXT:captchala/Resources/Private/Language/locallang_be.xlf:module.status.unconfigured" />
+        </div>
+    </f:else>
+</f:if>
+</html>

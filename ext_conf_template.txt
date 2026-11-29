@@ -1,0 +1,14 @@
+# cat=basic/enable/0010; type=string; label=App Key:Find this in your CaptchaLa dashboard. Required.
+appKey =
+
+# cat=basic/enable/0020; type=string; label=App Secret:Server-side only. Never expose to the browser.
+appSecret =
+
+# cat=basic/widget/0030; type=options[popup,float,embed,bind]; label=Widget mode:popup, float, embed, or bind. Defaults to bind for action buttons.
+product = bind
+
+# cat=basic/widget/0040; type=string; label=Language:BCP-47 tag (e.g. ja, pt-BR) or 'auto' to follow the visitor's browser.
+lang = auto
+
+# cat=basic/protect/0050; type=boolean; label=Skip CAPTCHA for logged-in fe_users:Recommended on. Already-authenticated frontend users bypass the challenge.
+skipFeUsers = 1
