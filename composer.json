@@ -3,7 +3,7 @@
     "description": "Protect TYPO3 felogin login forms and form_framework forms with CaptchaLa.",
     "type": "typo3-cms-extension",
     "license": "GPL-2.0-or-later",
-    "version": "1.0.1",
+    "version": "1.0.2",
     "homepage": "https://captcha.la",
     "keywords": [
         "typo3",
